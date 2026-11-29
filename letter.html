@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>A letter for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2a0a10; --bg-deep:#1c070b; --wine:#5c0f1e; --red:#8c1c2c;
+  --cream:#f3e3bd; --paper:#f4e2b4; --paper-2:#ead09a; --ink:#3a1a1a;
+  --rose:#f0b8c0; --gold:#d9ad5b;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --focus:#ffd98a;
+  --ease:cubic-bezier(.16,1,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  background:radial-gradient(120% 80% at 50% 0%,#3d0f19 0%,var(--bg) 55%,var(--bg-deep) 100%);
+  color:var(--cream);font-family:var(--serif);font-size:20px;line-height:1.6;
+  overflow-x:hidden;-webkit-text-size-adjust:100%;
+}
+.wrap{max-width:34rem;margin:0 auto;padding:0 20px}
+header{max-width:34rem;margin:0 auto;padding:18px 20px;font-size:22px;font-style:italic;color:var(--cream)}
+
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
+
+/* hero */
+#hero{text-align:center;padding:64px 0 64px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1{font-weight:600;font-size:clamp(38px,11vw,56px);line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.sub{font-style:italic;color:var(--rose);margin:0}
+
+/* envelope: a real button */
+.env{
+  all:unset;box-sizing:border-box;display:block;position:relative;
+  width:min(280px,80vw);aspect-ratio:3/2;margin:44px auto 28px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .4s var(--ease);
+}
+.env:focus-visible{outline:3px solid var(--focus);outline-offset:8px;border-radius:8px}
+@media (hover:hover) and (pointer:fine){.env:hover{transform:translateY(-4px) rotate(-1.5deg)}}
+.env:active{transform:scale(.98)}
+.env .body{position:absolute;inset:0;background:linear-gradient(160deg,#f1d9a0,#d9b877);border-radius:6px;box-shadow:0 16px 34px #000a}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#f6e2ae,#e2c280);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s var(--ease)}
+.env.open .flap{transform:rotateX(180deg)}
+.seal{
+  position:absolute;left:50%;top:41%;width:56px;height:56px;margin-left:-28px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d33a4c,#7a1020);display:grid;place-items:center;
+  font-size:28px;font-style:italic;color:#f8d6da;box-shadow:0 4px 10px #0009;transition:opacity .4s;
+}
+.env.open .seal{opacity:0}
+
+.btn{
+  font-family:var(--serif);font-size:18px;font-weight:600;min-height:48px;padding:10px 28px;
+  border-radius:99px;border:1px solid var(--gold);background:var(--wine);color:var(--cream);cursor:pointer;
+  transition:background-color .2s,transform .15s;
+}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--red)}}
+.btn:active{transform:scale(.97)}
+.btn.quiet{background:transparent;color:var(--cream);margin-top:8px}
+
+/* letter */
+#letterWrap{padding-bottom:40px}
+#letterWrap[hidden]{display:none}
+h2{font-weight:600;font-size:clamp(30px,8vw,40px);line-height:1.1;margin:0 0 22px;text-align:center}
+.paper{
+  position:relative;background:linear-gradient(var(--paper),var(--paper-2));color:var(--ink);
+  padding:34px 26px 36px;border-radius:6px;box-shadow:0 18px 44px #000b;border:6px double #b98a4b66;
+  font-size:21px;line-height:1.65;
+}
+.paper p{margin:0 0 1.15em;max-width:62ch}
+.paper p:last-child{margin-bottom:0}
+.paper .sign{font-style:italic;font-size:24px;margin-top:1.4em}
+.paper.closing{margin-top:28px;background:linear-gradient(#f1dba8,#e6c98e)}
+.big{font-size:clamp(28px,8vw,36px);line-height:1.15;color:var(--red);font-style:italic;font-weight:600;margin:1em 0 0}
+/* unfilled placeholders stay visible so none is sent by mistake */
+.fill{background:#8c1c2c22;border-bottom:2px dashed var(--red);padding:0 3px}
+
+/* one gentle reveal when the letter opens; static when motion is reduced */
+.line{opacity:0;transform:translateY(8px);animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--i)*140ms + 300ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.actions{text-align:center;margin-top:30px}
+
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#petals i{position:absolute;top:-20px;width:9px;height:13px;border-radius:60% 0 60% 0;background:#e68a98;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+@media (max-width:360px){body{font-size:18px}.paper{padding:26px 18px;font-size:19px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #petals{display:none}
+  .env,.env .flap,.seal,.btn{transition:none}
+  .line{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+
+<main class="wrap">
+  <section id="hero" aria-labelledby="title">
+    <h1 id="title" class="sr">A letter</h1>
+    <button class="env" id="env" type="button" aria-label="Open the letter" aria-controls="letterWrap" aria-expanded="false">
+      <span class="body"></span><span class="flap"></span><span class="seal" aria-hidden="true"></span>
+    </button>
+    <button class="btn" id="openBtn" type="button" aria-controls="letterWrap" aria-expanded="false">Open the letter</button>
+  </section>
+
+  <div id="letterWrap" hidden>
+    <h2 id="letterTitle" tabindex="-1">My letter to you</h2>
+    <article class="paper" id="letter" aria-labelledby="letterTitle"></article>
+    <article class="paper closing" id="closing" aria-label="Closing words"></article>
+    <div class="actions"><button class="btn quiet" id="closeBtn" type="button">Close the letter</button></div>
+  </div>
+</main>
+
+<script>
+/* ========= EDIT EVERYTHING HERE ========= */
+const CONFIG = {
+  to: "Her name",
+  letter: [
+    "Hello",
+    "I owed you honest words, and a letter felt kinder than a rushed message.",
+    "I’m sorry for everything. You deserved better from me, and I’ve spent time thinking about how I made you feel.",
+    "Since then I’ve been working on myself, totally not crying inside my room. Not to win you back, but because it was the right thing to do.",
+    "I miss how easy it was to talk and laugh with you.",
+    "I’d like a chance to start over slowly, as two people getting to know each other again. I’m asking for one honest conversation, so I can show you with actions, not just words, that I’ve changed.",
+    "Sincerely, Justine"
+  ],
+  closing: [
+    "One last thing.",
+    "I know a letter can’t undo what happened. But I mean every word, and I believe what we had is worth one more honest conversation.",
+    "Whenever you’re ready to talk, I’ll be here, and I’ll be glad to hear from you."
+  ],
+};
+/* ======================================== */
+const $ = id => document.getElementById(id), C = CONFIG;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+document.title = "A letter";
+
+/* build paragraphs with textContent; wrap [placeholders] so they stand out */
+function para(text, cls, i){
+  const p = document.createElement("p");
+  if (cls) p.className = cls;
+  p.classList.add("line"); p.style.setProperty("--i", i);
+  text.split(/(\[[^\]]+\])/).forEach(part => {
+    if (/^\[.+\]$/.test(part)) { const s = document.createElement("span"); s.className = "fill"; s.textContent = part; p.appendChild(s); }
+    else if (part) p.appendChild(document.createTextNode(part));
+  });
+  return p;
+}
+function render(){
+  const L = $("letter"), K = $("closing");
+  L.replaceChildren(...C.letter.map((t, i) => para(t, i === C.letter.length - 1 ? "sign" : "", i)));
+  K.replaceChildren(...C.closing.map((t, i) => para(t, "", C.letter.length + i)));
+}
+
+/* a few falling petals, once, only when motion is allowed */
+function petals(){
+  if (reduce.matches) return;
+  for (let n = 0; n < 14; n++) setTimeout(() => {
+    const p = document.createElement("i");
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = 7 + Math.random() * 6 + "s";
+    p.style.opacity = .4 + Math.random() * .4;
+    $("petals").appendChild(p);
+    setTimeout(() => p.remove(), 14000);
+  }, n * 350);
+}
+
+function setOpen(open){
+  $("env").classList.toggle("open", open);
+  ["env", "openBtn"].forEach(id => $(id).setAttribute("aria-expanded", open));
+  $("openBtn").textContent = open ? "Letter is open" : "Open the letter";
+  $("openBtn").disabled = open;
+}
+function openLetter(){
+  if (!$("letterWrap").hidden) return;
+  setOpen(true); render();
+  setTimeout(() => {
+    $("letterWrap").hidden = false;
+    $("letterTitle").scrollIntoView({behavior: reduce.matches ? "auto" : "smooth"});
+    $("letterTitle").focus({preventScroll: true});
+    petals();
+  }, reduce.matches ? 0 : 650);
+}
+function closeLetter(){
+  $("letterWrap").hidden = true; setOpen(false);
+  $("hero").scrollIntoView({behavior: reduce.matches ? "auto" : "smooth"});
+  $("env").focus({preventScroll: true});
+}
+$("env").addEventListener("click", openLetter);
+$("openBtn").addEventListener("click", openLetter);
+$("closeBtn").addEventListener("click", closeLetter);
+</script>
+</body>
+</html>
